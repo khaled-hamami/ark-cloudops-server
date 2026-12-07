@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { entities } from './entities/index.js';
 
 @Module({
   imports: [
@@ -15,7 +14,6 @@ import { entities } from './entities/index.js';
       database: process.env.DB_NAME,
       autoLoadEntities: true,
       synchronize: true, // creates tables automatically (dev only)
-      entities: entities,
     }),
   ],
 })
