@@ -6,5 +6,7 @@ async function bootstrap() {
   app.enableCors();
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
   await app.listen(3001);
+  console.log('Ark server running on http://localhost:3001');
+
 }
 bootstrap();
