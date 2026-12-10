@@ -11,7 +11,8 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  @Column()
+  // select: false -> le hash n'est jamais chargé par défaut (login: addSelect)
+  @Column({ select: false })
   password: string;
 
   @Column()

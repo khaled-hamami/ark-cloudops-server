@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { entities } from './entities/index.js';
+import { AuthModule } from './auth/auth.module.js';
+import { UsersModule } from './users/users.module.js';
 
 @Module({
   imports: [
@@ -17,6 +19,8 @@ import { entities } from './entities/index.js';
       synchronize: true, // creates tables automatically (dev only)
       entities: entities,
     }),
+    AuthModule,
+    UsersModule,
   ],
 })
 export class AppModule {}
